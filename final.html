@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Новым годом ❤️</title>
+    <style>
+        body {
+            background-color: #4F0015;
+            color: #DFC7AF;
+            font-family: sans-serif;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        #scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .card {
+            position: relative;
+            z-index: 10;
+            background-color: rgba(94, 9, 31, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(243, 223, 193, 0.25);
+            padding: 25px 35px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 420px;
+            width: 85%;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: appear 1.5s ease forwards 2.2s;
+        }
+
+        .card h1 {
+            color: #F3DFC1;
+            margin: 0 0 10px 0;
+            font-size: 24px;
+        }
+
+        .card p {
+            color: #DFC7AF;
+            line-height: 1.6;
+            font-size: 16px;
+            margin: 0;
+        }
+        @keyframes appear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @media (max-width: 600px) {
+        .card {
+            width: 82%;
+            max-width: 310px;
+           padding: 16px 20px;
+            margin-bottom: 22px; 
+    }
+        .card h1 { font-size: 19px; }
+        .card p  { font-size: 14px; }
+                }
+    </style>
+</head>
+<body>
+
+    <canvas id="scene"></canvas>
+
+    <div class="card">
+        <h1>Я тебя очень люблю ❤️</h1>
+        <p>Пусть этот год принесёт нам ещё больше счастливых моментов вместе!<br>
+           меньше ссор, больше выпитого ягерьмейстера в нули,<br>
+           я верю что у тебя получиться все что ты планируешь,<br>
+           планировала или будешь планировать,посмотри в нижний ящик моего стола(слева)
+        </p>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('scene');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        const flakes = Array.from({ length: 80 }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 3 + 1,
+            speed: Math.random() * 1 + 0.5
+        }));
+
+        const heartColors = [
+            '#FF0055', 
+            '#FF2A85', 
+            '#FF5C8A', 
+            '#FFFFFF' 
+        ];
+
+        const particles = [];
+        const heartCount = 1000;
+
+        function heartPos(t) {
+            const scale = Math.min(width, height) / 48;
+            const x = 16 * Math.pow(Math.sin(t), 3);
+            const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+            return {
+                x: width / 2 + x * scale,
+                y: height / 2 - 75 + y * scale
+            };
+        }
+
+        for (let i = 0; i < heartCount; i++) {
+            const t = Math.random() * Math.PI * 2;
+            const target = heartPos(t);
+            const r = Math.sqrt(Math.random());
+
+            particles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                tx: width / 2 + (target.x - width / 2) * r,
+                ty: height / 2 - 75 + (target.y - (height / 2 - 75)) * r,
+                size: Math.random() * 2.8 + 1.2, 
+                speed: Math.random() * 0.04 + 0.02,
+                color: heartColors[Math.floor(Math.random() * heartColors.length)]
+            });
+        }
+
+        function animate() {
+            ctx.shadowBlur = 0; 
+            ctx.fillStyle = 'rgba(79, 0, 21, 0.25)';
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.fillStyle = 'rgba(243, 223, 193, 0.65)';
+            ctx.beginPath();
+            for (let f of flakes) {
+                ctx.moveTo(f.x, f.y);
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                f.y += f.speed;
+                f.x += Math.sin(f.y * 0.01) * 0.4;
+                if (f.y > height) {
+                    f.y = -5;
+                    f.x = Math.random() * width;
+                }
+            }
+            ctx.fill();
+
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = '#FF0055';
+
+            const pulse = 1 + Math.sin(Date.now() * 0.004) * 0.05;
+
+            particles.forEach(p => {
+                const targetX = width / 2 + (p.tx - width / 2) * pulse;
+                const targetY = height / 2 - 75 + (p.ty - (height / 2 - 75)) * pulse;
+
+                p.x += (targetX - p.x) * p.speed;
+                p.y += (targetY - p.y) * p.speed;
+
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

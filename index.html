@@ -1,0 +1,140 @@
+<DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>С нови годом)</title>
+	<style>
+	    body {
+		background-color: #4F0015;
+		font-family: sans-serif;
+		height: 100vh;
+		margin: 0;
+
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	     }
+	   .card {
+		background-color: #5E091F;
+		border: 1px solid rgba(243, 223, 193, 0.16);
+		padding: 30px;
+		border-radius: 20px;
+		text-align: center;
+		max-width: 420 px;
+		box-shadow: 0.15px 35px rgba(0, 0, 0, 0.4); 
+	    }		
+	    h1 {
+		color: #F3DFC1;
+		margin-top: 0;
+	       }
+	    p  {
+		color: #DFC7AF;
+		line-height 1.6;
+		font-size: 16px;
+	       }
+	   .btn {
+		display: inline-block;	
+		background-color: #75162C;
+		border: 1px solid rgba(243, 223, 193, 0.35);	
+		padding: 12px 24px;
+		font-size: 16px;
+		font-weight: bold;
+		border-radius: 50px;
+		cursor: pointer;
+		margin-top: 20px;
+		transition: transform: 0.2s, background-color 0,2s;
+	    }
+	   .btn, .btn:visited, .btn:active {
+		color: #F3DFC1;
+		text-decoration: none;
+	    } 
+	   .btn:hover {
+		transform: scale(1.05);
+		backgrond-color: #8C1B35;
+	    }
+	   #snow {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		pointer-events: none;
+		z-index: 10;
+	   }
+        @media (max-width: 600px) {
+            .card {
+                width: 82%;
+                max-width: 310px;
+                padding: 18px 20px;
+                border-radius: 16px;
+            }
+            .card h1, h1 {
+                font-size: 20px;
+                margin-bottom: 8px;
+            }
+            .card p, p {
+                font-size: 14px;
+                line-height: 1.45;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 14px;
+                margin-top: 15px;
+            }
+        }	    
+	</style>
+</head>
+<body>
+	<canvas id="snow"></canvas>
+
+	<div class="card">
+		<h1>С новым годом))))0))</h1>
+	    <p>Я очень старался над этим подарком,<br>
+		   потратил достаточно сил на изучение материала и <br>
+		   на сам изготовительный процесс,<br>
+		   надеюсь тебе понравиться,<br>
+		   я очень рад что мы встречаем новый год <br>
+		   вместе, и прошу к просмотру
+		</p>
+		<a href="surprise.html" class="btn">Нажми на кнопочку как дочитаешь</a>
+
+	</div>
+<script>
+	const canvas = document.getElementById('snow');
+	const ctx = canvas.getContext('2d');
+	
+	let width = canvas.width = window.innerWidth;
+	let height = canvas.height = window.innerHeight;
+	
+	const flakes = Array.from({ length: 80}, () => ({
+		x: Math.random() * width,
+		y: Math.random() * height,
+		r: Math.random() * 3 + 1,
+		speed: Math.random() * 1 + 0.5
+	     }));
+	     function drawSnow() {
+		ctx.clearRect(0, 0, width, height);
+		ctx.fillStyle = 'rgba(243, 223, 193, 0.65)';
+		ctx.beginPath();
+		for (let f of flakes) {
+			ctx.moveTo(f.x, f.y);
+			ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+			f.y += f.speed;
+			f.x += Math.sin(f.y * 0.01) * 0.4;
+			if (f.y > height) {
+				f.y = -5;
+				f.x = Math.random() * width;
+			}
+		}
+		ctx.fill();
+		requestAnimationFrame(drawSnow);
+	      }
+	      window.addEventListener('resize', function() {
+		width = canvas.width = window.innerWidth;
+		height = canvas.height = window.innerHeight;
+	      });
+	      drawSnow();
+</script>
+</body>
+</html>
